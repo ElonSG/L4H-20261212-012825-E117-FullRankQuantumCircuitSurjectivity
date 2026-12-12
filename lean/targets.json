@@ -24,6 +24,30 @@
           "value": "这一问题决定了参数数目与目标群维数相同的量子电路，能否凭借实微分的秩判据保证精确合成目标群中的每个矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-qubit case is included and gives dimensions three, one and three respectively. Identity Clifford blocks are allowed, and the conclusion includes all target matrices.",
+        "correspondence": {
+          "conclusion": "For every element of the chosen target group there exists an input angle vector whose output matrix equals that element exactly.",
+          "correspondence": "The real parameter space covers the torus periodically and is locally a diffeomorphism. The matrix entry embedding preserves the real differential rank, and the lifted exceptional set is Lebesgue null exactly when the original set is Haar null.",
+          "definitions": "The input angles parameterize a torus, and the outputs are fundamental matrices of the special unitary, special orthogonal, or compact unitary symplectic group. Fixed Clifford blocks alternate with single-qubit Pauli rotations.",
+          "hypotheses": "The number of qubits is positive. The number of independent rotation angles equals the real group dimension. Every output lies in the chosen group and the real differential has full rank at Haar almost every parameter.",
+          "reviewer": "site-review-z3X4t6xL8QxxEnGwjtHGC6XeXC_Ii7H1legfVp7TlGY",
+          "scope": "The math claim addresses the general surjectivity question discussed in Section Five and Figure Eight. The numbered third conjecture gives a sufficient geometric route through a critical-value dimension bound. The fixed brick-wall templates form separate questions.",
+          "source_statement": "Section Five, Equation Ten and Figure Eight, discusses whether a dimension-matched parametrized quantum circuit with full Jacobian rank almost everywhere reaches every element of its target group. Appendix F supplies Definition One and Equation F One."
+        },
+        "dependencies": "The correspondence uses the real smooth matrix realization of each stated group, the periodicity of the half-angle Pauli rotations and local equivalence of torus Haar measure and Euclidean volume. Appendix F provides the compactness and analyticity context.",
+        "domains": "Positive qubit counts give even complex matrix sizes with a well-defined first qubit. Each circuit has the full real dimension of the selected group many independent real angle coordinates.",
+        "evidence": {
+          "audit_sha256": "e318c21a2787e93ecbca49729dce6d0ace2f3c93fbe1dce6090bb6db23041171",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a518ae802bcb887c99779a47661306708284f286551a67841cb3d8722364a9b2"
+        },
+        "nonvacuity": "For one qubit the special orthogonal branch admits a single Pauli Y rotation with identity Clifford blocks and real differential of rank one everywhere.",
+        "preparer": "site-publication-5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
+        "reviewer": "site-review-z3X4t6xL8QxxEnGwjtHGC6XeXC_Ii7H1legfVp7TlGY",
+        "source_sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10",
+        "target_digest": "b2e8fee46e085341e4f44351108ffb897e795aad13c75ba5f5cdb91d65b4734d"
+      },
       "source": {
         "authors": [
           "David Wierichs",
@@ -36,7 +60,7 @@
         "revision": "5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
         "sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2e8fee46e085341e4f44351108ffb897e795aad13c75ba5f5cdb91d65b4734d"
     }
   }
