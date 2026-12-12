@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012825-E117-FullRankQuantumCircuitSurjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every circuit $F\\colon\\mathbb T^d\\to G$ described below, suppose its real differential\n$$\ndF_\\theta\\colon T_\\theta\\mathbb T^d\\longrightarrow T_{F(\\theta)}G\n$$\nhas rank $d$ for Haar-almost every $\\theta\\in\\mathbb T^d$. Must $F$ be surjective onto $G$? Equivalently, must\n$$\n\\forall U\\in G\\quad\\exists\\theta\\in\\mathbb T^d\\quad F(\\theta)=U\n$$\nhold?",
+          "title": "Does almost-everywhere full rank imply surjectivity for quantum circuits?",
+          "value": "The answer determines whether the real differential of a dimension-matched quantum circuit can certify exact synthesis of every matrix in its target group."
+        },
+        "zh": {
+          "statement": "对任意满足下列条件的电路 $F\\colon\\mathbb T^d\\to G$，假设相对于 Haar 测度，实微分\n$$\ndF_\\theta\\colon T_\\theta\\mathbb T^d\\longrightarrow T_{F(\\theta)}G\n$$\n在几乎每个 $\\theta\\in\\mathbb T^d$ 处的秩都是 $d$。问 $F$ 是否必为到 $G$ 的满射？等价地，是否必有\n$$\n\\forall U\\in G\\quad\\exists\\theta\\in\\mathbb T^d\\quad F(\\theta)=U \\, ?\n$$",
+          "title": "量子电路的微分几乎处处满秩是否蕴含满射？",
+          "value": "这一问题决定了参数数目与目标群维数相同的量子电路，能否凭借实微分的秩判据保证精确合成目标群中的每个矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Wierichs",
+          "Korbinian Kottmann",
+          "Nathan Killoran"
+        ],
+        "locator": "Section Five, pages eight and nine. The matrix map, Figure Eight, and the paragraphs immediately before and after Conjecture Three. Appendix F, page fifteen, Definition One and Lemmas One and Two. Appendix B, page eleven, the symplectic condition.",
+        "path": "README.md",
+        "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran frame global surjectivity as the objective and propose a critical-value dimension bound as a route to it. Their first lemma proves that a dense circuit image is the whole target group. Their second lemma proves that one point of full rank suffices for almost-everywhere full rank. The fixed Trureturing result concerns the proposed dimension bound.",
+        "revision": "5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
+        "sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10"
+      },
+      "state": "preparing",
+      "target_digest": "b2e8fee46e085341e4f44351108ffb897e795aad13c75ba5f5cdb91d65b4734d"
+    }
+  }
 }
