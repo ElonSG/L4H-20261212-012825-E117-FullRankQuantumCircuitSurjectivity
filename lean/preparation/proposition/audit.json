@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For one qubit the special unitary and compact symplectic groups coincide as matrix groups, which permits both choices.",
+      "clause": "matrix-groups",
+      "conclusion": "All later membership tests use the same chosen group for the circuit outputs and the requested matrix.",
+      "definitions": "Each matrix is unitary. The special unitary branch has determinant one, the orthogonal branch also has real entries, and the compact symplectic branch preserves the stated form.",
+      "dependencies": "The symplectic equation uses ordinary transpose. Appendix B, Equation B One and notes five and six supply the convention.",
+      "hypotheses": "The complex matrix size is two to the power of the qubit count, so half that size is an integer and the first wire exists.",
+      "nonvacuity": "The identity matrix belongs to every target and the one-qubit orthogonal group contains a family of rotations.",
+      "quantifiers": "For each positive qubit count, the target is chosen universally from the three matrix groups.",
+      "scope_and_credit": "Equation Ten introduces the three target groups and Appendix B fixes the authors’ symplectic matrix convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest allowed qubit count the three dimensions are three, one and three.",
+      "clause": "group-dimensions",
+      "conclusion": "The dimension determines both the parameter count and the required value of the real differential rank.",
+      "definitions": "The three natural-number formulas are the real dimensions of the listed Lie groups in the stated order.",
+      "dependencies": "Section Two and Appendices A and B give the corresponding group dimensions and parameter counts.",
+      "hypotheses": "The matrix size is at least two, so the subtractions are valid and the products divided by two are even.",
+      "nonvacuity": "All three choices give positive dimensions and each circuit has at least one rotation parameter.",
+      "quantifiers": "The positive qubit count and the group choice determine the dimension before any circuit is quantified.",
+      "scope_and_credit": "The authors work with dimension-matched circuits in Section Five and Appendix F, so the candidate keeps that parametrization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Consecutive Clifford gates compose into a single Clifford block, and an empty product is the identity.",
+      "clause": "clifford-blocks",
+      "conclusion": "All quantified blocks must satisfy the normalizer condition before the rank hypothesis can be used.",
+      "definitions": "Unitary conjugation sends each Hermitian Pauli word to a signed Pauli word, expressing normalization of the Pauli group.",
+      "dependencies": "Products of Clifford gates are Clifford, and conjugation by a unitary preserves Hermiticity and the allowed signs.",
+      "hypotheses": "Each block is independent of the angle vector. The permitted identity blocks encode adjacent rotations or empty fixed segments.",
+      "nonvacuity": "The identity choices satisfy the normalizer condition for every block index and every Pauli word.",
+      "quantifiers": "The circuit ranges over each sequence of fixed Clifford blocks, with one preceding the first rotation and one following each rotation.",
+      "scope_and_credit": "Appendix F, Definition One specifies Clifford gates. Block multiplication gives an equivalent presentation of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one qubit there is a unique allowed wire, while the three rotation axes remain available.",
+      "clause": "pauli-rotations",
+      "conclusion": "The displayed Pauli exponential has the cosine scalar term and the negative imaginary sine term evaluated at half the input angle.",
+      "definitions": "The local Pauli matrix is inserted on the selected wire, with identity matrices on all other wires.",
+      "dependencies": "The power series of the exponential for a Pauli involution gives precisely the sine and cosine form.",
+      "hypotheses": "Each rotation uses the designated real input angle directly, and the generator has square equal to the identity.",
+      "nonvacuity": "All three axis choices define exact unitary matrices at every angle, including the identity at angle zero.",
+      "quantifiers": "At every rotation index the axis and the wire are chosen independently in the full allowed index sets.",
+      "scope_and_credit": "Appendix F, Definition One selects the rotation gates and its discussion following Equation F Four allows the generator rescaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one rotation the formula is an initial block, that one gate, and a final block.",
+      "clause": "circuit-product",
+      "conclusion": "The product defines one matrix-valued circuit map used consistently in the differential and output equality.",
+      "definitions": "The ordered product starts with the initial block and follows each indexed rotation with the next Clifford block.",
+      "dependencies": "The increasing finite index in the list product matches the order in the displayed circuit matrix.",
+      "hypotheses": "The occurrence of the angle indexed by the gate supplies exactly one freely chosen input angle for that gate.",
+      "nonvacuity": "Taking every block to be the identity still gives a permitted product of the chosen rotations.",
+      "quantifiers": "After choosing the group, every array of blocks, axes and wires is quantified, and the angle vector has one real coordinate per rotation.",
+      "scope_and_credit": "The matrix map is the one in Equation Ten and the circuit evaluation in Appendix F, Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The periodic endpoints of a fundamental cell describe the same torus point. Local translations across a cell boundary preserve measure and rank.",
+      "clause": "torus-and-membership",
+      "conclusion": "Every lift of a torus point gives the same matrix, so a solution in real coordinates yields exactly the requested torus image.",
+      "definitions": "Each half-angle rotation is periodic with period four pi, and the real coordinates cover the product of circles with that period.",
+      "dependencies": "Local translations of real charts preserve Lebesgue nullity. The fundamental cells form a countable cover and Haar measure is proportional to real volume in such charts.",
+      "hypotheses": "The group membership premise applies to the whole image. The full rank premise is measured on the parameter domain.",
+      "nonvacuity": "The single Pauli Y rotation is group-valued at every angle for the one-qubit special orthogonal branch.",
+      "quantifiers": "The selected circuit must take values in the same group at every angle, including any critical angles.",
+      "scope_and_credit": "Section Five uses the torus for group-valued exact matrices. The frozen four-pi period implements the specified half-angle convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At critical angles the real rank may fall below the target dimension, and the rank condition permits a null exceptional set.",
+      "clause": "real-differential",
+      "conclusion": "The matrix embedding maps the target tangent space injectively into real ambient coordinates and preserves the differential rank.",
+      "definitions": "The rank is the real dimension of the range of the Fréchet derivative of the matrix entry map.",
+      "dependencies": "The circuit is a finite product of analytic matrices. The quotient map from real angles is locally a diffeomorphism.",
+      "hypotheses": "The angle space and the chosen target Lie group have the same real dimension, and group membership puts the derivative into its tangent space.",
+      "nonvacuity": "In the one-qubit orthogonal branch the derivative of the ordinary rotation matrix is nonzero at every angle.",
+      "quantifiers": "The real differential is taken at each input and its rank enters the almost-everywhere premise for the chosen circuit.",
+      "scope_and_credit": "Equation F One defines the differential and Figure Eight explains the rank at regular and critical points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis allows individual critical points and applies to all valid positive qubit counts and group choices.",
+      "clause": "almost-everywhere-rank",
+      "conclusion": "The zero-measure premise is the antecedent of the universal exact-attainment assertion.",
+      "definitions": "The exceptional set comprises the real input vectors at which the rank differs from the prescribed dimension.",
+      "dependencies": "Lemma Two uses analyticity to derive almost-everywhere full rank from one full-rank point. The frozen proposition assumes the almost-everywhere form directly.",
+      "hypotheses": "The exceptional set has zero Euclidean volume in the covering parameter space, which expresses zero Haar measure on the torus.",
+      "nonvacuity": "Haar measure of the torus is positive, and a one-qubit Pauli Y circuit in the special orthogonal group has full rank everywhere.",
+      "quantifiers": "Almost every angle of each fixed circuit satisfies the equality of rank and real dimension.",
+      "scope_and_credit": "The rank hypothesis is the one discussed around Figure Eight and shared with the nearby critical-value dimension conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All target matrices must be attained, including matrices that might be critical values of the chosen map.",
+      "clause": "exact-surjectivity",
+      "conclusion": "The circuit output is required to equal the target matrix exactly in the fixed matrix representation.",
+      "definitions": "Surjectivity of the matrix map means equality of its image with the chosen target matrix group.",
+      "dependencies": "The periodic lift and the torus map have the same image. Appendix F, Lemma One supplies the compactness context for exact attainment.",
+      "hypotheses": "All eligible blocks, group-valuedness, and almost-everywhere real full rank are assumed before quantifying the output matrix.",
+      "nonvacuity": "The conclusion applies to a nonempty compact Lie group and includes the particular case of its identity element.",
+      "quantifiers": "For every target matrix belonging to the selected group, the witnessing input vector may depend on that matrix.",
+      "scope_and_credit": "Figure Eight and the surrounding text discuss this implication as a global surjectivity question. The authors’ third conjecture concerns a sufficient dimension bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a518ae802bcb887c99779a47661306708284f286551a67841cb3d8722364a9b2",
+  "repository": "lean4human/L4H-20261212-012825-E117-FullRankQuantumCircuitSurjectivity",
+  "reviewer_operation": "site-review-z3X4t6xL8QxxEnGwjtHGC6XeXC_Ii7H1legfVp7TlGY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target account for every part of the question discussed in Section Five around Figure Eight and grounded in Appendix F. The clauses cover all three groups and dimensions, every eligible circuit, all-angle group membership, the real differential and its almost-everywhere full rank, and exact attainability for each target matrix. The frozen choice of alternating form follows Appendix B. The source credits Wierichs, Kottmann, and Killoran for the discussion and identifies their third conjecture as a proposed critical-value dimension route to surjectivity.",
+  "source_digest": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10",
+  "target_id": "proposition"
+}

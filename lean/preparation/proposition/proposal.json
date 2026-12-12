@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$, put $N=2^n$, and let $G$ be any of $\\mathrm{SU}(N)$, $\\mathrm{SO}(N)$, or $\\mathrm{Sp}^{*}(N)$ in its fundamental matrix representation. Here $\\mathrm{Sp}^{*}(N)=\\mathrm{Sp}(N/2)$ is the group of unitary matrices $U$ satisfying $UJU^{\\mathsf T}=J$, with $J=iY\\otimes I_{N/2}$.",
+      "id": "matrix-groups",
+      "lean_fragment": "    let unitary : Mat → Prop := fun U => Matrix.conjTranspose U * U = 1\n    let J : Mat := Complex.I • word (fun q => if q.val = 0 then 2 else 0)\n    let inGroup : Mat → Prop := fun U =>\n      unitary U ∧ (match group.val with\n      | 0 => Matrix.det U = 1\n      | 1 => Matrix.det U = 1 ∧ ∀ x y : Bits, (U x y).im = 0\n      | _ => U * J * Matrix.transpose U = J)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the three cases respectively, the real dimension $d=\\dim_{\\mathbb R}G$ is\n$$\nN^2-1,\\qquad \\frac{N(N-1)}2,\\qquad \\frac{N(N+1)}2.\n$$",
+      "id": "group-dimensions",
+      "lean_fragment": "    ∀ (n : ℕ), 0 < n → ∀ (group : Fin 3),\n    let N : ℕ := 2 ^ n\n    let d : ℕ := match group.val with\n      | 0 => N ^ 2 - 1\n      | 1 => N * (N - 1) / 2\n      | _ => N * (N + 1) / 2\n    let Bits := Fin n → Fin 2\n    let Mat := Matrix Bits Bits ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any $n$-qubit circuit consisting of fixed Clifford gates and exactly $d$ single-qubit rotations. Each rotation uses one independent input angle directly, with no preprocessing. Group the fixed gates into blocks $C_0,\\ldots,C_d$, allowing identity blocks.",
+      "id": "clifford-blocks",
+      "lean_fragment": "    let isClifford : Mat → Prop := fun C =>\n      unitary C ∧ ∀ a : Fin n → Fin 4, ∃ b : Fin n → Fin 4,\n        C * word a * Matrix.conjTranspose C = word b ∨\n        C * word a * Matrix.conjTranspose C = -word b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $j$, choose a qubit $q_j$ and an axis $A_j\\in\\{X,Y,Z\\}$. With $R_{A_j}^{(q_j)}(t)=\\exp(-itA_j^{(q_j)}/2)$, where $A_j^{(q_j)}$ acts as the identity off qubit $q_j$",
+      "id": "pauli-rotations",
+      "lean_fragment": "    let rotation : Fin 3 → Fin n → ℝ → Mat := fun a q t =>\n      (Real.cos (t / 2) : ℂ) • (1 : Mat) -\n      ((Real.sin (t / 2) : ℂ) * Complex.I) •\n        word (fun r => if r = q then a.succ else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each rotation uses one independent input angle directly, with no preprocessing. Group the fixed gates into blocks $C_0,\\ldots,C_d$, allowing identity blocks. For each $j$, choose a qubit $q_j$ and an axis $A_j\\in\\{X,Y,Z\\}$. With $R_{A_j}^{(q_j)}(t)=\\exp(-itA_j^{(q_j)}/2)$, where $A_j^{(q_j)}$ acts as the identity off qubit $q_j$, the evaluated matrix is\n$$\nF(\\theta)=C_0 R_{A_1}^{(q_1)}(\\theta_1)C_1\\cdots R_{A_d}^{(q_d)}(\\theta_d)C_d.\n$$",
+      "id": "circuit-product",
+      "lean_fragment": "    ∀ (C : Fin (d + 1) → Mat) (axis : Fin d → Fin 3) (wire : Fin d → Fin n),\n    let F : (Fin d → ℝ) → Mat := fun θ =>\n      C 0 * (List.ofFn (fun j : Fin d => rotation (axis j) (wire j) (θ j) * C j.succ)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\mathbb T^d=(\\mathbb R/(4\\pi\\mathbb Z))^d$ and require $F(\\theta)\\in G$ for every $\\theta\\in\\mathbb T^d$.",
+      "id": "torus-and-membership",
+      "lean_fragment": "    (∀ k, isClifford (C k)) →\n    (∀ θ, inGroup (F θ)) →\n    (MeasureTheory.volume : MeasureTheory.Measure (Fin d → ℝ)) {θ | rank θ ≠ d} = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every circuit $F\\colon\\mathbb T^d\\to G$ described below, suppose its real differential\n$$\ndF_\\theta\\colon T_\\theta\\mathbb T^d\\longrightarrow T_{F(\\theta)}G\n$$\nhas rank $d$ for Haar-almost every $\\theta\\in\\mathbb T^d$.",
+      "id": "real-differential",
+      "lean_fragment": "    let coordinates : (Fin d → ℝ) → (Bits → Bits → ℂ) := fun θ x y => F θ x y\n    let rank : (Fin d → ℝ) → ℕ := fun θ =>\n      Module.finrank ℝ (LinearMap.range (fderiv ℝ coordinates θ).toLinearMap)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has rank $d$ for Haar-almost every $\\theta\\in\\mathbb T^d$.",
+      "id": "almost-everywhere-rank",
+      "lean_fragment": "(MeasureTheory.volume : MeasureTheory.Measure (Fin d → ℝ)) {θ | rank θ ≠ d} = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $F$ be surjective onto $G$? Equivalently, must\n$$\n\\forall U\\in G\\quad\\exists\\theta\\in\\mathbb T^d\\quad F(\\theta)=U\n$$\nhold?",
+      "id": "exact-surjectivity",
+      "lean_fragment": "∀ U, inGroup U → ∃ θ, F θ = U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition isolates the global question discussed around Figure Eight. It formalizes the three matrix groups and uses real parameter coordinates to ask whether every target matrix is attained.",
+      "credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran discussed whether an almost-everywhere full-rank circuit can miss part of its target group. They proved the compactness and analyticity lemmas and proposed a critical-value dimension bound in their third conjecture.",
+      "motivation": "If almost-everywhere full differential rank forced global surjectivity, a rank check would certify exact matrix synthesis for dimension-matched parametrized quantum circuits.",
+      "statement": "For every circuit $F\\colon\\mathbb T^d\\to G$ described below, suppose its real differential\n$$\ndF_\\theta\\colon T_\\theta\\mathbb T^d\\longrightarrow T_{F(\\theta)}G\n$$\nhas rank $d$ for Haar-almost every $\\theta\\in\\mathbb T^d$. Must $F$ be surjective onto $G$? Equivalently, must\n$$\n\\forall U\\in G\\quad\\exists\\theta\\in\\mathbb T^d\\quad F(\\theta)=U\n$$\nhold?",
+      "title": "Does almost-everywhere full rank imply surjectivity for quantum circuits?"
+    },
+    "zh": {
+      "contribution": "冻结命题将图八前后讨论的全局满射问题单独表述。它形式化三类矩阵群，并用实参数坐标询问电路能否达到目标群中的每个矩阵。",
+      "credit": "David Wierichs、Korbinian Kottmann 和 Nathan Killoran 讨论了几乎处处满秩的电路能否遗漏部分目标矩阵。他们证明了关于紧致性和解析性的两个引理，并在猜想三中提出临界值维数界。",
+      "motivation": "如果实微分几乎处处满秩能够推出全局满射，那么对参数个数与目标群维数相等的电路，秩检验就能保证精确合成目标群中的每个矩阵。",
+      "statement": "对任意满足下列条件的电路 $F\\colon\\mathbb T^d\\to G$，假设相对于 Haar 测度，实微分\n$$\ndF_\\theta\\colon T_\\theta\\mathbb T^d\\longrightarrow T_{F(\\theta)}G\n$$\n在几乎每个 $\\theta\\in\\mathbb T^d$ 处的秩都是 $d$。问 $F$ 是否必为到 $G$ 的满射？等价地，是否必有\n$$\n\\forall U\\in G\\quad\\exists\\theta\\in\\mathbb T^d\\quad F(\\theta)=U \\, ?\n$$",
+      "title": "量子电路的微分几乎处处满秩是否蕴含满射？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012825-E117-FullRankQuantumCircuitSurjectivity",
+  "review_scope": {
+    "boundary_cases": "The one-qubit case is included and gives dimensions three, one and three respectively. Identity Clifford blocks are allowed, and the conclusion includes all target matrices.",
+    "correspondence": {
+      "conclusion": "For every element of the chosen target group there exists an input angle vector whose output matrix equals that element exactly.",
+      "correspondence": "The real parameter space covers the torus periodically and is locally a diffeomorphism. The matrix entry embedding preserves the real differential rank, and the lifted exceptional set is Lebesgue null exactly when the original set is Haar null.",
+      "definitions": "The input angles parameterize a torus, and the outputs are fundamental matrices of the special unitary, special orthogonal, or compact unitary symplectic group. Fixed Clifford blocks alternate with single-qubit Pauli rotations.",
+      "hypotheses": "The number of qubits is positive. The number of independent rotation angles equals the real group dimension. Every output lies in the chosen group and the real differential has full rank at Haar almost every parameter.",
+      "reviewer": "site-review-z3X4t6xL8QxxEnGwjtHGC6XeXC_Ii7H1legfVp7TlGY",
+      "scope": "The math claim addresses the general surjectivity question discussed in Section Five and Figure Eight. The numbered third conjecture gives a sufficient geometric route through a critical-value dimension bound. The fixed brick-wall templates form separate questions.",
+      "source_statement": "Section Five, Equation Ten and Figure Eight, discusses whether a dimension-matched parametrized quantum circuit with full Jacobian rank almost everywhere reaches every element of its target group. Appendix F supplies Definition One and Equation F One."
+    },
+    "dependencies": "The correspondence uses the real smooth matrix realization of each stated group, the periodicity of the half-angle Pauli rotations and local equivalence of torus Haar measure and Euclidean volume. Appendix F provides the compactness and analyticity context.",
+    "domains": "Positive qubit counts give even complex matrix sizes with a well-defined first qubit. Each circuit has the full real dimension of the selected group many independent real angle coordinates.",
+    "nonvacuity": "For one qubit the special orthogonal branch admits a single Pauli Y rotation with identity Clifford blocks and real differential of rank one everywhere.",
+    "preparer": "site-publication-5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
+    "reviewer": "site-review-z3X4t6xL8QxxEnGwjtHGC6XeXC_Ii7H1legfVp7TlGY",
+    "source_sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10",
+    "target_digest": "b2e8fee46e085341e4f44351108ffb897e795aad13c75ba5f5cdb91d65b4734d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Wierichs",
+      "Korbinian Kottmann",
+      "Nathan Killoran"
+    ],
+    "locator": "Section Five, pages eight and nine. The matrix map, Figure Eight, and the paragraphs immediately before and after Conjecture Three. Appendix F, page fifteen, Definition One and Lemmas One and Two. Appendix B, page eleven, the symplectic condition.",
+    "path": "README.md",
+    "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran frame global surjectivity as the objective and propose a critical-value dimension bound as a route to it. Their first lemma proves that a dense circuit image is the whole target group. Their second lemma proves that one point of full rank suffices for almost-everywhere full rank. The fixed Trureturing result concerns the proposed dimension bound.",
+    "revision": "5c27c40ffd46367e92a7df92ac58c94f3fb410ed",
+    "sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10"
+  },
+  "source_digest": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10",
+  "sources": {
+    "README.md": {
+      "sha256": "aaf74e31948bfc0c0cd1ed504e70510f4d0a1acb2af62c2f35653bd9a3da6d10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ), 0 < n → ∀ (group : Fin 3),\n    let N : ℕ := 2 ^ n\n    let d : ℕ := match group.val with\n      | 0 => N ^ 2 - 1\n      | 1 => N * (N - 1) / 2\n      | _ => N * (N + 1) / 2\n    let Bits := Fin n → Fin 2\n    let Mat := Matrix Bits Bits ℂ\n    let pauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ := fun a x y =>\n      match a.val with\n      | 0 => if x = y then 1 else 0\n      | 1 => if x = y then 0 else 1\n      | 2 => if x = y then 0 else if x.val = 0 then -Complex.I else Complex.I\n      | _ => if x = y then (if x.val = 0 then 1 else -1) else 0\n    let word : (Fin n → Fin 4) → Mat := fun a x y =>\n      Finset.prod Finset.univ (fun q : Fin n => pauli (a q) (x q) (y q))\n    let unitary : Mat → Prop := fun U => Matrix.conjTranspose U * U = 1\n    let J : Mat := Complex.I • word (fun q => if q.val = 0 then 2 else 0)\n    let inGroup : Mat → Prop := fun U =>\n      unitary U ∧ (match group.val with\n      | 0 => Matrix.det U = 1\n      | 1 => Matrix.det U = 1 ∧ ∀ x y : Bits, (U x y).im = 0\n      | _ => U * J * Matrix.transpose U = J)\n    let isClifford : Mat → Prop := fun C =>\n      unitary C ∧ ∀ a : Fin n → Fin 4, ∃ b : Fin n → Fin 4,\n        C * word a * Matrix.conjTranspose C = word b ∨\n        C * word a * Matrix.conjTranspose C = -word b\n    let rotation : Fin 3 → Fin n → ℝ → Mat := fun a q t =>\n      (Real.cos (t / 2) : ℂ) • (1 : Mat) -\n      ((Real.sin (t / 2) : ℂ) * Complex.I) •\n        word (fun r => if r = q then a.succ else 0)\n    ∀ (C : Fin (d + 1) → Mat) (axis : Fin d → Fin 3) (wire : Fin d → Fin n),\n    let F : (Fin d → ℝ) → Mat := fun θ =>\n      C 0 * (List.ofFn (fun j : Fin d => rotation (axis j) (wire j) (θ j) * C j.succ)).prod\n    let coordinates : (Fin d → ℝ) → (Bits → Bits → ℂ) := fun θ x y => F θ x y\n    let rank : (Fin d → ℝ) → ℕ := fun θ =>\n      Module.finrank ℝ (LinearMap.range (fderiv ℝ coordinates θ).toLinearMap)\n    (∀ k, isClifford (C k)) →\n    (∀ θ, inGroup (F θ)) →\n    (MeasureTheory.volume : MeasureTheory.Measure (Fin d → ℝ)) {θ | rank θ ≠ d} = 0 →\n    ∀ U, inGroup U → ∃ θ, F θ = U\n",
+    "state": "preparing",
+    "target_digest": "b2e8fee46e085341e4f44351108ffb897e795aad13c75ba5f5cdb91d65b4734d"
+  },
+  "target_id": "proposition"
+}
